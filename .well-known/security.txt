@@ -1,0 +1,4 @@
+Contact: mailto:bruce@bruce-bouisson.fr
+Expires: 2027-12-07T00:00:00.000Z
+Preferred-Languages: fr, en
+Canonical: https://bruce-bouisson.fr/.well-known/security.txt

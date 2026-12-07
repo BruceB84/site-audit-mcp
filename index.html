@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit de sécurité des serveurs MCP · Bruce BOUISSON</title>
+<meta name="description" content="Audit de sécurité des serveurs MCP (Model Context Protocol) pour les éditeurs de logiciels : injection de prompt, droits des outils, authentification, cloisonnement entre clients. Référentiel OWASP MCP Top 10.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0a0a0a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Audit de sécurité des serveurs MCP · Bruce BOUISSON">
+<meta property="og:description" content="Votre serveur MCP donne des mains à l'IA. Vérifions ce qu'elle peut en faire.">
+<meta property="og:locale" content="fr_FR">
+<link rel="canonical" href="https://bruce-bouisson.fr/">
+<link rel="icon" type="image/png" href="assets/logo-64.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<script src="main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a class="brand" href="#haut" aria-label="Bruce BOUISSON, accueil">
+      <img src="assets/logo-64.png" width="32" height="32" alt="">
+      <span>Bruce BOUISSON <em>Sécurité MCP</em></span>
+    </a>
+    <nav aria-label="Navigation principale">
+      <ul>
+        <li><a href="#offre">Offre</a></li>
+        <li><a href="#risques">Risques</a></li>
+        <li><a href="#methode">Méthode</a></li>
+        <li><a href="#tarifs">Tarifs</a></li>
+        <li><a class="nav-cta" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu">
+
+<section class="hero" id="haut">
+  <canvas class="hero__bg" aria-hidden="true"></canvas>
+  <div class="wrap hero__in">
+    <div class="hero__text">
+      <p class="eyebrow">Audit de sécurité · serveurs MCP</p>
+      <h1>Votre serveur MCP donne des mains à l'IA.<br><span>Vérifions ce qu'elle peut en faire.</span></h1>
+      <p class="lead">J'audite les serveurs <abbr title="Model Context Protocol">MCP</abbr> des éditeurs de logiciels&nbsp;: ce qu'un assistant IA peut lire, modifier ou supprimer chez vos clients, et ce qu'un tiers peut lui faire faire. Référentiel OWASP MCP Top 10, tests manuels, rapport clair.</p>
+      <div class="cta">
+        <a class="btn btn--primary" href="#contact">Demander le mini-diagnostic gratuit</a>
+        <a class="btn btn--ghost" href="#methode">Voir la méthode</a>
+      </div>
+      <ul class="facts" aria-label="En bref">
+        <li>Aucun test sans autorisation écrite</li>
+        <li>Rapport en français</li>
+        <li>Re-test inclus</li>
+      </ul>
+    </div>
+
+    <figure class="term" aria-label="Exemple illustratif de points vérifiés pendant un audit">
+      <div class="term__bar" aria-hidden="true"><i></i><i></i><i></i><span>audit · exemple illustratif</span></div>
+      <ol class="term__body">
+        <li class="ok"><b>OK</b> <span>inventaire des outils, ressources et prompts</span></li>
+        <li class="ok"><b>OK</b> <span>aucun secret dans le code ni l'historique git</span></li>
+        <li class="warn"><b>!</b> <span>outil <code>delete_*</code> appelable sans confirmation</span></li>
+        <li class="warn"><b>!</b> <span>jeton de lecture accepté pour écrire</span></li>
+        <li class="crit"><b>!!</b> <span>mode HTTP sans authentification par défaut</span></li>
+        <li class="warn"><b>!</b> <span>texte piégé d'un ticket transmis tel quel au modèle</span></li>
+        <li class="ok"><b>OK</b> <span>cloisonnement entre deux organisations clientes</span></li>
+      </ol>
+      <figcaption>Exemple de constats types. Pas un vrai client.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec" id="offre" aria-labelledby="t-offre">
+  <div class="wrap">
+    <p class="eyebrow">L'offre</p>
+    <h2 id="t-offre">Trois façons de travailler ensemble</h2>
+    <div class="grid3">
+      <article class="card reveal">
+        <p class="tag tag--free">Gratuit</p>
+        <h3>Mini-diagnostic</h3>
+        <p>Une lecture de votre documentation publique&nbsp;: transport, authentification annoncée, liste des outils, actions en écriture. Vous recevez une page de points d'attention et de questions à vous poser.</p>
+        <p class="note">Aucun accès à vos systèmes, aucun test. Sans engagement.</p>
+      </article>
+      <article class="card reveal">
+        <p class="tag">Avant de lancer</p>
+        <h3>Revue de conception</h3>
+        <p>Vous préparez un serveur MCP&nbsp;? On relit ensemble l'architecture avant le développement&nbsp;: authentification, portée des jetons, outils exposés, actions sensibles, cloisonnement entre clients, journalisation.</p>
+        <p class="note">Le moment où corriger coûte le moins cher.</p>
+      </article>
+      <article class="card card--main reveal">
+        <p class="tag tag--main">Le cœur de l'offre</p>
+        <h3>Audit d'un serveur MCP existant</h3>
+        <p>Scans automatiques puis tests manuels sur un environnement de préproduction&nbsp;: droits réels des outils, portée des jetons, injection de prompt de bout en bout, fuite de données entre clients.</p>
+        <p class="note">Rapport, restitution orale et re-test après correction.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--alt" id="risques" aria-labelledby="t-risques">
+  <div class="wrap">
+    <p class="eyebrow">Pourquoi c'est important</p>
+    <h2 id="t-risques">Un serveur MCP, c'est une API pilotée par un modèle qu'on ne contrôle pas</h2>
+    <p class="intro">Les scanners voient les dépendances et les secrets. Ils ne voient ni les droits réels, ni la portée des jetons, ni ce qu'un texte piégé fait faire à l'assistant. C'est là que se trouvent les failles qui comptent.</p>
+    <div class="grid2">
+      <article class="risk reveal">
+        <h3><span class="risk__id">MCP06</span> Injection de prompt</h3>
+        <p>Un texte placé dans un ticket, un e-mail ou une fiche client arrive dans le contexte de l'assistant et lui fait exécuter une action que l'utilisateur n'a jamais demandée.</p>
+      </article>
+      <article class="risk reveal">
+        <h3><span class="risk__id">MCP02</span> Droits trop larges</h3>
+        <p>Le compte technique du serveur peut écrire ou supprimer alors que les outils ne devraient que lire. Un outil «&nbsp;lecture seule&nbsp;» qui modifie la base, un outil générique qui atteint tout.</p>
+      </article>
+      <article class="risk reveal">
+        <h3><span class="risk__id">MCP07</span> Absence d'authentification</h3>
+        <p>Un mode «&nbsp;serveur distant&nbsp;» ouvert par défaut, des jetons qui n'expirent pas ou restent valides après révocation.</p>
+      </article>
+      <article class="risk reveal">
+        <h3><span class="risk__id">MCP10</span> Fuite de données entre clients</h3>
+        <p>En multi-client, l'assistant d'une organisation reçoit des données d'une autre, ou bien plus de données personnelles que nécessaire.</p>
+      </article>
+    </div>
+    <p class="source">Référentiel&nbsp;: <a href="https://owasp.github.io/www-project-mcp-top-10/" rel="noopener">OWASP MCP Top 10</a> (édition 2025, encore en bêta), qui couvre aussi les secrets, l'empoisonnement d'outils, la chaîne d'approvisionnement, l'injection de commandes et la journalisation.</p>
+  </div>
+</section>
+
+<section class="sec" id="methode" aria-labelledby="t-methode">
+  <div class="wrap">
+    <p class="eyebrow">La méthode</p>
+    <h2 id="t-methode">Quatre étapes, un périmètre écrit</h2>
+    <ol class="steps">
+      <li class="step reveal">
+        <span class="step__n" aria-hidden="true">01</span>
+        <h3>Cadrage</h3>
+        <p>Autorisation écrite et signée, périmètre précis, comptes de test (un administrateur, un compte limité, deux organisations si votre produit est multi-client).</p>
+      </li>
+      <li class="step reveal">
+        <span class="step__n" aria-hidden="true">02</span>
+        <h3>Inventaire et scans</h3>
+        <p>Transport, version du protocole, outils, ressources et prompts. Puis scans des secrets, des dépendances, du code et des descriptions d'outils.</p>
+      </li>
+      <li class="step reveal">
+        <span class="step__n" aria-hidden="true">03</span>
+        <h3>Tests manuels</h3>
+        <p>Les dix risques de l'OWASP MCP Top 10, avec un vrai client MCP&nbsp;: droits réels, jetons, injection de commandes, injection de prompt de bout en bout, cloisonnement.</p>
+      </li>
+      <li class="step reveal">
+        <span class="step__n" aria-hidden="true">04</span>
+        <h3>Rapport et restitution</h3>
+        <p>Chaque faille avec sa preuve, sa note CVSS 4.0, son impact métier et un correctif concret. Présentation orale, puis re-test une fois les corrections faites.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec sec--alt" id="cadre" aria-labelledby="t-cadre">
+  <div class="wrap">
+    <p class="eyebrow">Le cadre</p>
+    <h2 id="t-cadre">Des règles qui ne se négocient pas</h2>
+    <ul class="rules">
+      <li class="reveal"><h3>Aucun test sans autorisation écrite</h3><p>Rien n'est testé avant votre accord signé, et seulement ce qui est dans le périmètre. Les services tiers appelés par votre serveur restent hors périmètre.</p></li>
+      <li class="reveal"><h3>Préproduction d'abord</h3><p>Pas de test destructif en production, des données de test uniquement. Arrêt immédiat et appel de votre contact si un test touche des données réelles.</p></li>
+      <li class="reveal"><h3>Confidentialité</h3><p>Accord de confidentialité si vous le souhaitez. Les résultats ne sont communiqués qu'à vous, et les preuves sont supprimées à la fin de la mission.</p></li>
+      <li class="reveal"><h3>Re-test après correction</h3><p>Une fois les correctifs en place, je vérifie qu'ils tiennent et le rapport est mis à jour.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="tarifs" aria-labelledby="t-tarifs">
+  <div class="wrap">
+    <p class="eyebrow">Tarifs</p>
+    <h2 id="t-tarifs">Un forfait clair, fixé avant de commencer</h2>
+    <div class="price reveal">
+      <div class="price__main">
+        <p class="price__from">Audit d'un serveur MCP</p>
+        <p class="price__amount">à partir de <strong>1&nbsp;200&nbsp;€</strong> <span>HT</span></p>
+        <p class="price__hint">Le prix dépend du nombre d'outils exposés et des actions en écriture. Devis fixe après le cadrage.</p>
+      </div>
+      <ul class="price__list">
+        <li><span>Mini-diagnostic</span><strong>Gratuit</strong></li>
+        <li><span>Revue de conception</span><strong>Sur devis</strong></li>
+        <li><span>Re-test après correction</span><strong>Inclus</strong></li>
+      </ul>
+    </div>
+    <p class="small">TVA non applicable, art. 293 B du CGI.</p>
+  </div>
+</section>
+
+<section class="sec sec--alt" id="apropos" aria-labelledby="t-apropos">
+  <div class="wrap about">
+    <div>
+      <p class="eyebrow">Qui suis-je</p>
+      <h2 id="t-apropos">Bruce BOUISSON</h2>
+      <p>Je suis spécialisé dans la sécurité des serveurs MCP, ces connecteurs qui permettent aux assistants IA d'agir dans vos logiciels. J'ai construit ma méthode d'audit à partir de l'OWASP MCP Top 10 et je la mets à l'épreuve en laboratoire sur des serveurs MCP open source.</p>
+      <p>Je travaille seul, en entreprise individuelle&nbsp;: c'est moi qui fais les tests, qui écris le rapport et qui vous le présente. Je suis en Master de sécurité informatique.</p>
+    </div>
+    <aside class="lab reveal" aria-labelledby="t-lab">
+      <h3 id="t-lab">Travaux récents</h3>
+      <p>Audit, en laboratoire local et avec des données fictives, d'un serveur MCP open source pour un logiciel de gestion.</p>
+      <p class="lab__res"><strong>10 constats</strong>, dont 1 critique et 3 élevés.</p>
+      <p class="note">Signalement privé à l'éditeur avant toute publication. Les détails seront publiés après correction.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="sec contact" id="contact" aria-labelledby="t-contact">
+  <div class="wrap contact__in">
+    <h2 id="t-contact">Parlons de votre serveur MCP</h2>
+    <p>Envoyez-moi le lien vers sa documentation&nbsp;: je vous réponds avec le mini-diagnostic gratuit.</p>
+    <a class="btn btn--primary btn--big" href="mailto:bruce@bruce-bouisson.fr?subject=Mini-diagnostic%20MCP">bruce@bruce-bouisson.fr</a>
+    <p class="small">Réponse sous 48 heures ouvrées.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <p>Bruce BOUISSON EI · SIRET 133 526 970 00016 · RCS Avignon</p>
+    <p><a href="mentions-legales.html">Mentions légales et confidentialité</a> · Aucun cookie, aucun traceur.</p>
+  </div>
+</footer>
+</body>
+</html>
